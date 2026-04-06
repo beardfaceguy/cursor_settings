@@ -16,11 +16,11 @@
 
 ### What Does NOT Go in Memory.md:
 
-- **Task-specific progress** (goes in IMPLEMENTATION_[Task].md)
-- **Detailed implementation steps** (goes in IMPLEMENTATION_[Task].md)
-- **Session-specific debugging** (goes in IMPLEMENTATION_[Task].md)
-- **File modification lists** (goes in IMPLEMENTATION_[Task].md)
-- **Current task status** (goes in IMPLEMENTATION_[Task].md)
+- **Task-specific progress** (goes in Linear issues/comments)
+- **Detailed implementation steps** that are only relevant to one active task (goes in Linear issues/comments or a local technical companion when repo context is needed)
+- **Session-specific debugging** that does not have cross-cutting value
+- **File modification lists** that are only relevant to a single task
+- **Current task status** (goes in Linear)
 
 ### When to Update Memory.md:
 

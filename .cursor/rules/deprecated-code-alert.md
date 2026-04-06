@@ -40,7 +40,7 @@ When encountering deprecated code that needs modification:
    - Should this be brought to the team for discussion?
    - Is there an alternative approach that avoids deprecated code?
 4. **Wait for approval** before proceeding
-5. **Document the decision** in implementation files
+5. **Document the decision** in the appropriate Linear issue and, if needed, the local technical companion
 
 ### Examples
 
@@ -72,7 +72,7 @@ Watch for these signs of deprecated code:
 ### Related Rules
 - **Minimal Changes Principle**: Deprecated code changes often violate minimal changes
 - **Requirement Clarification**: Never assume deprecated code is safe to modify
-- **Implementation Tracking**: Document deprecated code decisions in implementation files
+- **Implementation Tracking**: Document deprecated code decisions in Linear and local technical docs when repo context is needed
 
 ### Enforcement
 - **Pre-implementation**: Scan for deprecated code in affected areas

@@ -1,100 +1,53 @@
-# Implementation File Tracking Rule
+# Local Technical Companion Rule
 
 ## Overview
-When working on Jira tasks, always maintain both memory.md and a dedicated implementation file for comprehensive progress tracking.
+Use Linear as the execution source of truth. Repository docs in `.cursor/docs/` should act as local technical companions that preserve repo-specific context, not as duplicate task trackers.
 
 ## Rule Requirements
 
-### 1. Implementation File Naming Convention
-- **Format**: `IMPLEMENTATION_[Jira task name].md`
+### 1. Local Doc Naming Convention
+- **Format**: Use a clear initiative-focused name, such as `IMPLEMENTATION_DOC_LINEAR.md`
 - **Location**: `.cursor/docs/`
-- **Examples**:
-  - `IMPLEMENTATION_AE-1159.md` (for task AE-1159)
-  - `IMPLEMENTATION_AE-405.md` (for task AE-405)
-  - `IMPLEMENTATION_AE-1107.md` (for task AE-1107)
+- **Purpose**: Capture technical notes, file touchpoints, environment gotchas, and handoff context that belong in the repo
 
-### 2. When to Update Implementation Files
-- **At the start** of any Jira task work
-- **After each major milestone** or phase completion
-- **When making significant code changes** or discoveries
-- **When encountering issues** or blockers
-- **At the end** of each work session
-- **When changing implementation approach** or strategy
+### 2. When to Create or Update Local Docs
+- **Create** a local technical companion when an initiative needs repository-specific context that will help future agents
+- **Update** it when:
+  - important technical context changes
+  - file touchpoints or commands become relevant to future work
+  - environment or auth gotchas are discovered
+  - architectural or implementation notes would otherwise be lost
+- **Do not** update it just to mirror issue status, ownership, or checklist progress already tracked in Linear
 
-### 3. Implementation File Content Structure
-```markdown
-# Implementation Plan: [Jira Task Name] - [Brief Description]
+### 3. What Belongs In Local Docs
+- Repository-specific technical notes
+- Key file and directory references
+- Commands, scripts, and environment caveats
+- Architectural context and implementation decisions
+- Handoff guidance for future agents working in this codebase
 
-## Overview
-[Task description and objectives]
+### 4. What Does Not Belong In Local Docs
+- A duplicate task tracker
+- Long-running status logs
+- Repeated issue-by-issue progress already stored in Linear
+- Ownership, due dates, or blockers that belong in Linear fields or comments
 
-## Current Progress Summary
-**Last Updated**: [Date]
+### 5. System Of Record
+- **Linear**: status, assignees, due dates, blockers, milestones, progress updates
+- **`.cursor/docs/` local companion docs**: repo-specific technical context
+- **`memory.md`**: cross-cutting reusable knowledge across multiple efforts
 
-### ✅ Completed Steps
-[Numbered list of completed items]
+## Good Examples
+- "Documented that `plugin-linear-linear` is the approved MCP path for this repository."
+- "Added the key files and workflow notes future agents should read before updating the Linear integration."
+- "Recorded the command sequence and auth behavior that did not fit cleanly in a Linear issue comment."
 
-### 🔄 In Progress
-[Current work items]
-
-### 📋 Pending Steps
-[Future work items]
-
-### 📊 Progress: X% Complete
-[Progress breakdown by category]
-
-## Requirements
-[Detailed requirements from Jira task]
-
-## Implementation Plan
-[Detailed step-by-step implementation plan]
-
-## Current Status & Best Practices
-[Current implementation status and lessons learned]
-
-## Files Modified
-[List of all files changed]
-
-## Next Steps
-[Immediate next actions]
-
-## Notes
-[Additional context, decisions, or considerations]
-```
-
-### 4. Dual Update Requirement
-- **ALWAYS update BOTH files** when making progress
-- **memory.md**: For session-level progress and lessons learned
-- **IMPLEMENTATION_[Task].md**: For task-specific detailed progress and implementation details
-
-### 5. File Maintenance
-- Keep implementation files **comprehensive and detailed**
-- Include **code snippets** and **file references** where relevant
-- Document **decisions made** and **rationale**
-- Track **issues encountered** and **solutions applied**
-- Maintain **chronological order** of progress
-
-## Examples
-
-### Good Implementation File Updates
-- "Updated Phase 2.1 to reflect backend scanBoxId generation implementation"
-- "Added console.log debugging statements to EstateService.createEstate() method"
-- "Fixed frontend mutation to include scanBoxId in response fields"
-
-### Good Memory Updates
-- "Completed comprehensive field analysis for AE-1159"
-- "Created patch file with all changes for backup"
-- "Discovered scanBoxId generation already implemented in backend"
-
-## Benefits
-- **Task-specific tracking**: Detailed progress for each Jira task
-- **Comprehensive documentation**: Both high-level and detailed progress
-- **Knowledge preservation**: Implementation decisions and rationale
-- **Future reference**: Easy to resume work on specific tasks
-- **Team collaboration**: Clear progress visibility for other developers
+## Avoid
+- "Updated local markdown checklist to show CLA-9 is In Progress."
+- "Copied due dates and ownership from Linear into `.cursor/docs/`."
+- "Maintained a second phase tracker alongside the Linear project."
 
 ## Enforcement
-- This rule should be followed for **all Jira task work**
-- Implementation files should be **created at the start** of task work
-- Both files should be **updated together** during work sessions
-- Files should be **kept current** and **comprehensive**
+- This rule applies to all future implementation docs in `.cursor/docs/`
+- Local docs should remain concise and technical
+- Linear should remain the canonical execution tracker

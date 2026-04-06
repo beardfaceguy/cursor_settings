@@ -1,0 +1,37 @@
+---
+description: Use Linear as the execution source of truth
+alwaysApply: true
+---
+
+# Linear-First Workflow
+
+- Treat Linear as the canonical source of truth for project execution.
+- Start by reading the relevant Linear project, parent issue, child issue, and recent comments.
+- Use local docs such as `.cursor/docs/IMPLEMENTATION_DOC_LINEAR.md` only for repository-specific technical context.
+- Update status, ownership, due dates, blockers, and progress in Linear, not in local markdown trackers.
+- For open Linear issues, write descriptions and comments so they do not sound complete before the issue is actually `Done`.
+- Use completion language like "done when" for future completion criteria, and "current status" or "remaining work" for what is true now.
+- Leave concise Linear comments with:
+  - `Status`
+  - `Done`
+  - `Next`
+  - `Blockers`
+  - `Links`
+- In the `Done` section of a comment, include only work that belongs to the current issue or phase.
+- Do not restate accomplishments from earlier phases as progress on the active phase; reference the earlier issue instead.
+- When translating an older markdown plan into Linear, capture historical completed work under completed phases/issues and describe only unresolved work under the active phase.
+- After updating Linear, re-read the issue description, latest comment, and active child issues to confirm they tell the same story and do not overstate completion.
+- Update local docs only when repo-specific technical knowledge changes or a future agent would otherwise miss important implementation context.
+
+## Example
+
+### Good
+- Read the active Linear issue first, then consult `.cursor/docs/IMPLEMENTATION_DOC_LINEAR.md` for repo notes.
+- Move the issue state in Linear and add a short progress comment after completing work.
+- Write open issue descriptions using "done when" criteria instead of present-tense completion claims.
+
+### Avoid
+- Maintaining a second task checklist in `.cursor/docs/`.
+- Using a local implementation doc as the primary tracker when the Linear project already exists.
+- Writing an `In Progress` issue as if its outcomes are already achieved.
+- Mixing accomplishments from a completed earlier phase into the current phase's progress comment.

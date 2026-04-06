@@ -10,15 +10,15 @@ This directory contains rules and guidelines for AI assistant behavior when work
 - Update `.cursor/memory/memory.md` with insights useful across multiple implementations
 - Focus on architecture patterns, environment gotchas, and lessons learned
 - Include critical commands, authentication info, and cross-cutting decisions
-- Exclude task-specific progress (goes in IMPLEMENTATION_[Task].md files)
+- Exclude task-specific progress (goes in Linear issues/comments)
 
 ### 2. `implementation-tracking.md`
-**Purpose**: Track detailed implementation progress for Jira tasks
+**Purpose**: Keep local technical companion docs focused on repo-specific context
 **Key Requirements**:
-- Create `IMPLEMENTATION_[Jira task name].md` files in `.cursor/docs/`
-- Update both memory.md and implementation files together
-- Document comprehensive progress, code changes, and decisions
-- Maintain task-specific detailed documentation
+- Use Linear as the execution source of truth
+- Keep `.cursor/docs/` files focused on technical context that belongs in the repo
+- Avoid duplicate task trackers in local markdown files
+- Use memory.md only for cross-cutting reusable knowledge
 
 ### 3. `no-unescaped-exclamation.md`
 **Purpose**: Prevent shell command issues with exclamation marks
@@ -89,15 +89,23 @@ This directory contains rules and guidelines for AI assistant behavior when work
 - Maintain clear version tracking for review purposes
 - Follow established tagging conventions
 
+### 12. `linear-first-workflow.mdc`
+**Purpose**: Make Linear the execution source of truth for agents
+**Key Requirements**:
+- Read the relevant Linear project and issue hierarchy before consulting local docs
+- Use local docs only for repository-specific technical context
+- Update status and progress in Linear rather than maintaining a parallel markdown tracker
+- Leave concise Linear comments for handoff and progress updates
+
 ## Usage Guidelines
 
 ### When Starting a New Session
 1. Read `memory-tracking.md` to understand cross-cutting insights and patterns
-2. Check for existing implementation files for current tasks
-3. Review any pending work or issues from previous sessions
+2. Check Linear for the active project, issue hierarchy, and recent updates
+3. Review local technical companion docs only if repo-specific context is needed
 
 ### During Development Work
-1. Follow `implementation-tracking.md` for Jira task work
+1. Follow `linear-first-workflow.mdc` and `implementation-tracking.md` for Linear-first execution
 2. Apply `no-unescaped-exclamation.md` for shell commands
 3. Use `interactive-commands.md` for automated processes
 4. Apply `package-manager-consistency.md` for all package operations
@@ -107,12 +115,13 @@ This directory contains rules and guidelines for AI assistant behavior when work
 8. **CRITICAL**: Apply `deprecated-code-alert.md` when encountering deprecated code that needs modification
 9. Apply `capability-vs-action-distinction.md` for clear AI response boundaries
 10. Use `git-tagging-for-review.md` for review milestone tracking
+11. Apply `linear-first-workflow.mdc` so agents use Linear first and local docs second
 
 ### After Each Work Session
 1. Update memory.md with any new cross-cutting insights or patterns discovered
-2. Update relevant implementation files with progress
-3. Document any new issues or discoveries in implementation files
-4. Note next steps for future sessions in implementation files
+2. Update Linear issues/comments with progress, blockers, and next steps
+3. Update local technical companion docs only when repo-specific technical context changed
+4. Record cross-cutting lessons in memory.md when useful beyond the current task
 
 ## Rule Priority
 1. **Safety First**: Always follow `no-unescaped-exclamation.md` and `interactive-commands.md`
@@ -121,14 +130,15 @@ This directory contains rules and guidelines for AI assistant behavior when work
 4. **Deprecated Code**: **CRITICAL** - Apply `deprecated-code-alert.md` when encountering deprecated code
 5. **Code Quality**: **MANDATORY** - Apply `pre-commit-validation.md` before every commit
 6. **Package Management**: **MANDATORY** - Apply `package-manager-consistency.md` for all package operations
-7. **Documentation**: Maintain `memory-tracking.md` and `implementation-tracking.md`
+7. **Documentation**: Maintain `memory-tracking.md`, `implementation-tracking.md`, and the Linear-first workflow split
 8. **AI Boundaries**: Apply `capability-vs-action-distinction.md` for clear response boundaries
 9. **Review Process**: Use `git-tagging-for-review.md` for milestone tracking
+10. **Execution Source**: Use `linear-first-workflow.mdc` to keep project execution in Linear
 
 ## File Locations
 - **Rules**: `.cursor/rules/`
 - **Memory**: `.cursor/memory/memory.md`
-- **Implementation Docs**: `.cursor/docs/IMPLEMENTATION_[Task].md`
+- **Local Technical Docs**: `.cursor/docs/`
 - **General Docs**: `.cursor/docs/`
 
 ## Maintenance

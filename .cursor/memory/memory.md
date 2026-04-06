@@ -98,7 +98,8 @@
 ## Key Lessons Learned
 
 ### Implementation Methodology
-- **Jira-First Analysis**: MUST check Jira task requirements first before analyzing UI patterns
+- **Linear-First Analysis**: MUST check the relevant Linear project, issue hierarchy, and recent comments first before analyzing local docs or UI patterns
+- **Linear Auth Assumptions**: Linear MCP access and browser-session access can behave differently; cached MCP auth may work without a prompt while browser automation for settings changes may still require a manual login in the browser tab
 - **Complete Field Analysis**: MUST analyze ALL existing fields before implementing new ones to understand patterns
 - **Backend-First Verification**: Always check if functionality already exists in backend services
 - **Complete Data Flow Tracing**: Database → Backend Service → GraphQL → Frontend mutation → UI display
