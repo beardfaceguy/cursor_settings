@@ -1,0 +1,7 @@
+[Unit]
+Description=Memory usage monitor with KDE notifications
+
+[Service]
+Type=oneshot
+ExecStart=%h/work/pcLinuxLaptop/docs/scripts/mem-monitor.sh
+Environment=DISPLAY=:0

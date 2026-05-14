@@ -1,0 +1,23 @@
+#!/bin/bash
+# Restart bluetooth.service after every system resume to work around an
+# MT7925 btmtk LE key-table restore bug on Linux 6.17 that forces paired
+# BLE mice (Logitech MX Master 4 M, Razer ProClick, etc.) to re-pair on
+# every wake.
+#
+# Vikunja task: project 64 "Bluetooth Mouse Re-Pairing After Suspend (MT7925)"
+#               task #191 "Workaround #1: restart bluetooth.service on resume"
+# Installed:    2026-05-13
+
+set -euo pipefail
+
+case "${1-}" in
+    post)
+        case "${2-}" in
+            suspend|hibernate|hybrid-sleep|suspend-then-hibernate)
+                /usr/bin/systemctl try-restart bluetooth.service || true
+                ;;
+        esac
+        ;;
+esac
+
+exit 0
