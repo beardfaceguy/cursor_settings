@@ -16,11 +16,11 @@
 
 ### What Does NOT Go in Memory.md:
 
-- **Task-specific progress** (goes in Linear issues/comments)
-- **Detailed implementation steps** that are only relevant to one active task (goes in Linear issues/comments or a local technical companion when repo context is needed)
+- **Task-specific progress** (goes in Vikunja task descriptions/comments)
+- **Detailed implementation steps** that are only relevant to one active task (goes in Vikunja task descriptions/comments or a local technical companion when repo context is needed)
 - **Session-specific debugging** that does not have cross-cutting value
 - **File modification lists** that are only relevant to a single task
-- **Current task status** (goes in Linear)
+- **Current task status** (goes in Vikunja)
 
 ### When to Update Memory.md:
 

@@ -10,13 +10,13 @@ This directory contains rules and guidelines for AI assistant behavior when work
 - Update `.cursor/memory/memory.md` with insights useful across multiple implementations
 - Focus on architecture patterns, environment gotchas, and lessons learned
 - Include critical commands, authentication info, and cross-cutting decisions
-- Exclude task-specific progress (goes in Linear issues/comments)
+- Exclude task-specific progress (goes in Vikunja task descriptions/comments)
 
 ### 2. `implementation-tracking.md`
 **Purpose**: Keep local technical companion docs focused on repo-specific context
 **Key Requirements**:
-- Use Linear as the execution source of truth
-- Keep `.cursor/docs/` files focused on technical context that belongs in the repo
+- Use Vikunja (`https://vikunja.wint3rmute.com`) as the execution source of truth
+- Keep `.cursor/docs/` and `docs/` files focused on technical context that belongs in the repo
 - Avoid duplicate task trackers in local markdown files
 - Use memory.md only for cross-cutting reusable knowledge
 
@@ -89,23 +89,23 @@ This directory contains rules and guidelines for AI assistant behavior when work
 - Maintain clear version tracking for review purposes
 - Follow established tagging conventions
 
-### 12. `linear-first-workflow.mdc`
-**Purpose**: Make Linear the execution source of truth for agents
+### 12. `vikunja-first-workflow.mdc`
+**Purpose**: Make Vikunja (`https://vikunja.wint3rmute.com`) the execution source of truth for agents
 **Key Requirements**:
-- Read the relevant Linear project and issue hierarchy before consulting local docs
+- Read the relevant Vikunja project and task hierarchy before consulting local docs
 - Use local docs only for repository-specific technical context
-- Update status and progress in Linear rather than maintaining a parallel markdown tracker
-- Leave concise Linear comments for handoff and progress updates
+- Update status and progress in Vikunja rather than maintaining a parallel markdown tracker
+- Leave concise Vikunja task comments for handoff and progress updates
 
 ## Usage Guidelines
 
 ### When Starting a New Session
 1. Read `memory-tracking.md` to understand cross-cutting insights and patterns
-2. Check Linear for the active project, issue hierarchy, and recent updates
+2. Check Vikunja (`https://vikunja.wint3rmute.com`) for the active project, task hierarchy, and recent updates
 3. Review local technical companion docs only if repo-specific context is needed
 
 ### During Development Work
-1. Follow `linear-first-workflow.mdc` and `implementation-tracking.md` for Linear-first execution
+1. Follow `vikunja-first-workflow.mdc` and `implementation-tracking.md` for Vikunja-first execution
 2. Apply `no-unescaped-exclamation.md` for shell commands
 3. Use `interactive-commands.md` for automated processes
 4. Apply `package-manager-consistency.md` for all package operations
@@ -115,11 +115,11 @@ This directory contains rules and guidelines for AI assistant behavior when work
 8. **CRITICAL**: Apply `deprecated-code-alert.md` when encountering deprecated code that needs modification
 9. Apply `capability-vs-action-distinction.md` for clear AI response boundaries
 10. Use `git-tagging-for-review.md` for review milestone tracking
-11. Apply `linear-first-workflow.mdc` so agents use Linear first and local docs second
+11. Apply `vikunja-first-workflow.mdc` so agents use Vikunja first and local docs second
 
 ### After Each Work Session
 1. Update memory.md with any new cross-cutting insights or patterns discovered
-2. Update Linear issues/comments with progress, blockers, and next steps
+2. Update Vikunja task descriptions/comments with progress, blockers, and next steps
 3. Update local technical companion docs only when repo-specific technical context changed
 4. Record cross-cutting lessons in memory.md when useful beyond the current task
 
@@ -130,10 +130,10 @@ This directory contains rules and guidelines for AI assistant behavior when work
 4. **Deprecated Code**: **CRITICAL** - Apply `deprecated-code-alert.md` when encountering deprecated code
 5. **Code Quality**: **MANDATORY** - Apply `pre-commit-validation.md` before every commit
 6. **Package Management**: **MANDATORY** - Apply `package-manager-consistency.md` for all package operations
-7. **Documentation**: Maintain `memory-tracking.md`, `implementation-tracking.md`, and the Linear-first workflow split
+7. **Documentation**: Maintain `memory-tracking.md`, `implementation-tracking.md`, and the Vikunja-first workflow split
 8. **AI Boundaries**: Apply `capability-vs-action-distinction.md` for clear response boundaries
 9. **Review Process**: Use `git-tagging-for-review.md` for milestone tracking
-10. **Execution Source**: Use `linear-first-workflow.mdc` to keep project execution in Linear
+10. **Execution Source**: Use `vikunja-first-workflow.mdc` to keep project execution in Vikunja
 
 ## File Locations
 - **Rules**: `.cursor/rules/`

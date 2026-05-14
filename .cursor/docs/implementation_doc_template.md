@@ -1,72 +1,76 @@
 # [Initiative Name] - Local Technical Companion
 - Role: Repository-local technical companion
-- Execution source of truth: [Linear project / issue link or identifier]
+- Execution source of truth: [Vikunja project / task link or identifier at https://vikunja.wint3rmute.com]
 - Last updated: YYYY-MM-DD
 - Owner / editors:
 
 ## Purpose
 - What technical context this file preserves for future agents and collaborators.
-- Why this information belongs in the repository instead of only in Linear.
+- Why this information belongs in the repository instead of only in Vikunja.
 
 ## Usage Rules
-- Linear is the canonical tracker for:
-  - status
+- Vikunja is the canonical tracker for:
+  - status (`done` flag, in-progress vs. backlog)
   - assignees
   - due dates
-  - blockers
-  - progress updates
+  - priority
+  - blockers (sub-tasks with `relationKind: blocking` / `blocked`)
+  - progress updates (task comments)
 - This file should contain:
   - repo-specific technical notes
   - file paths and component touchpoints
   - commands and environment gotchas
   - architectural decisions that help future implementation
 - This file should not contain:
-  - duplicated task-by-task status from Linear
-  - long-running progress logs better suited to Linear comments
+  - duplicated task-by-task status from Vikunja
+  - long-running progress logs better suited to Vikunja comments
   - a parallel checklist that can drift from the source of truth
-- If a Linear issue is still open, do not restate it here as if its outcomes are already complete.
-- Keep execution truth in Linear and use this file for technical context only.
+- If a Vikunja task is still open, do not restate it here as if its outcomes are already complete.
+- Keep execution truth in Vikunja and use this file for technical context only.
 
-## Linear Source Of Truth
+## Vikunja Source Of Truth
+- Instance: `https://vikunja.wint3rmute.com`
 - Project:
-- Team:
-- Program / parent issue:
-- Phase / workstream parents:
-- Key child issues:
-- Timeline / milestones:
+- Parent project (if any):
+- Top-level / program task:
+- Phase / workstream parent tasks:
+- Key sub-tasks:
+- Labels in use:
+- Timeline / due dates:
 
 ## How Agents Should Work
-- Start in Linear first:
-  - Read the project and relevant issue hierarchy.
-  - Read recent comments on the active issue.
+- Start in Vikunja first:
+  - List projects (`vikunja_projects` `subcommand: list`) and open the relevant one.
+  - Read the project's tasks and relevant sub-tasks (`vikunja_tasks` `subcommand: list` / `subcommand: get` / `subcommand: relations`).
+  - Read recent comments on the active task.
 - Use this file second:
   - Pull technical context from here before editing code or docs.
-- Update work in Linear, not here:
-  - move issue state
-  - leave a concise progress comment
-  - update due dates / ownership there if needed
-- After updating Linear:
-  - re-read the issue description, latest comment, and active child issues
+- Update work in Vikunja, not here:
+  - update task state (`vikunja_tasks` `subcommand: update`, set `done: true` when complete)
+  - leave a concise progress comment (`vikunja_tasks` `subcommand: comment`)
+  - update due dates, priority, or labels there if needed
+- After updating Vikunja:
+  - re-read the task description, latest comment, and active sub-tasks
   - make sure they do not overstate completion or contradict each other
 
-## Recommended Linear Taxonomy
+## Recommended Vikunja Taxonomy
 - Project:
   - overall goal, scope, target date, milestones
-- Parent issue:
+- Parent task:
   - phase or workstream
-- Child issue:
-  - actionable task with definition of done
+- Sub-task (`relationKind: subtask`):
+  - actionable item with definition of done
 - Comment:
   - progress update or handoff
-- Preferred statuses:
-  - `Backlog`
-  - `Planned`
-  - `In Progress`
-  - `Blocked`
-  - `Done`
+- Preferred conventions:
+  - `done: false` + low priority = `Backlog`
+  - `done: false` + due date set = `Planned`
+  - `done: false` + comment "Status: In Progress" = `In Progress`
+  - `done: false` + label `blocked` (or blocking relation) = `Blocked`
+  - `done: true` = `Done`
 
 ## Agent Update Format
-- Use short issue comments in Linear with this structure:
+- Use short Vikunja task comments with this structure:
 
 ```md
 Status: In Progress
@@ -80,15 +84,15 @@ Blockers:
 - None
 
 Links:
-- PR/doc/issue references
+- PR/doc/task references
 ```
 
 ## Status Accuracy Rules
-- Open Linear issues must not be written as if their outcomes are already achieved.
+- Open Vikunja tasks must not be written as if their outcomes are already achieved.
 - Use `Done when` for completion criteria, not present-tense completion language.
 - Use `Current status` or `Remaining work` for what is true now.
-- In the `Done:` section of a Linear comment, include only work that belongs to the current issue or phase.
-- Do not restate accomplishments from earlier phases as progress on the active phase; reference the earlier issue instead.
+- In the `Done:` section of a Vikunja task comment, include only work that belongs to the current task or phase.
+- Do not restate accomplishments from earlier phases as progress on the active phase; reference the earlier task instead.
 
 ## Repository-Specific Context
 - Key systems / integrations:
@@ -112,10 +116,10 @@ Links:
 - Question:
 
 ## Handoff Checklist
-- Confirm the active Linear issue and parent workstream.
-- Leave a concise Linear comment with `Status`, `Done`, `Next`, and `Blockers`.
+- Confirm the active Vikunja task and parent workstream.
+- Leave a concise Vikunja task comment with `Status`, `Done`, `Next`, and `Blockers`.
 - Update this file only if new repo-specific technical context was discovered.
-- Do not duplicate issue-by-issue status here.
+- Do not duplicate task-by-task status here.
 
 ## Changelog
 - [YYYY-MM-DD] Created local technical companion.

@@ -1,0 +1,59 @@
+---
+description: Use Vikunja as the execution source of truth
+alwaysApply: true
+---
+
+# Vikunja-First Workflow
+
+- Treat Vikunja (`https://vikunja.wint3rmute.com`) as the canonical source of
+  truth for project execution.
+- Interact with it through the `vikunja_*` MCP tools (`vikunja_projects`,
+  `vikunja_tasks`, `vikunja_labels`, `vikunja_filters`, etc.).
+- Start by listing projects (`vikunja_projects` `subcommand: list`), opening
+  the relevant project, and reading its tasks, sub-tasks, and recent comments
+  (`vikunja_tasks` with `subcommand: list` / `subcommand: get`).
+- Use local docs such as `docs/` or `.cursor/docs/` only for repository-specific
+  technical context, not for status tracking.
+- Update status, ownership, due dates, priority, blockers, and progress in
+  Vikunja, not in local markdown trackers.
+- For open Vikunja tasks, write descriptions and comments so they do not sound
+  complete before the task is actually marked `done: true`.
+- Use completion language like "done when" for future completion criteria, and
+  "current status" or "remaining work" for what is true now.
+- Leave concise Vikunja comments (`vikunja_tasks` `subcommand: comment`) with:
+  - `Status`
+  - `Done`
+  - `Next`
+  - `Blockers`
+  - `Links`
+- In the `Done` section of a comment, include only work that belongs to the
+  current task or phase.
+- Do not restate accomplishments from earlier phases as progress on the active
+  task; reference the earlier task instead (Vikunja task ID or URL).
+- When translating an older markdown plan into Vikunja, capture historical
+  completed work under completed tasks/sub-tasks (`done: true`) and describe
+  only unresolved work under the active task.
+- After updating Vikunja, re-read the task description, latest comment, and
+  active sub-tasks (`vikunja_tasks` `subcommand: relations` /
+  `subcommand: get`) to confirm they tell the same story and do not overstate
+  completion.
+- Update local docs only when repo-specific technical knowledge changes or a
+  future agent would otherwise miss important implementation context.
+
+## Example
+
+### Good
+- Read the active Vikunja task first (`vikunja_tasks` `subcommand: get`), then
+  consult `docs/` or `.cursor/docs/` for repo notes.
+- Mark the task `done: true` in Vikunja and add a short progress comment after
+  completing work.
+- Write open task descriptions using "done when" criteria instead of
+  present-tense completion claims.
+
+### Avoid
+- Maintaining a second task checklist in `.cursor/docs/` or other markdown.
+- Using a local implementation doc as the primary tracker when the Vikunja
+  project already exists.
+- Writing an in-progress task as if its outcomes are already achieved.
+- Mixing accomplishments from a completed earlier phase into the current
+  phase's progress comment.

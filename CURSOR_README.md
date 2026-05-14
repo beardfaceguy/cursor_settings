@@ -22,7 +22,7 @@ The `.cursor/` directory serves as a comprehensive knowledge base and rule syste
 - Contains detailed environment configurations, authentication info, and critical commands
 
 ### 📁 **docs/** - Project Documentation
-- **Local technical companions** - Repository-specific technical context that complements Linear project tracking
+- **Local technical companions** - Repository-specific technical context that complements Vikunja project tracking
 - **Setup guides** - Environment setup and dependency resolution guides
 - **Discovery Agent Analysis** - Comprehensive analysis of AI-powered document processing system
 - **CodeRabbit Rules Reference** - Detailed coding standards and compliance rules
@@ -36,7 +36,7 @@ The `.cursor/` directory serves as a comprehensive knowledge base and rule syste
 
 ### 🚨 **MANDATORY RULES**
 1. **Memory Tracking**: Update `.cursor/memory/memory.md` with cross-cutting insights and reusable knowledge
-2. **Linear-First Execution**: Use Linear as the execution source of truth and keep local docs technical-only
+2. **Vikunja-First Execution**: Use Vikunja (`https://vikunja.wint3rmute.com`) as the execution source of truth and keep local docs technical-only
 3. **Command Safety**: Never use unescaped `!` in shell commands
 4. **Interactive Commands**: Use non-interactive flags (`--no-pager`, `| cat`, etc.)
 5. **Package Manager Consistency**: ALWAYS use yarn, NEVER use npm
@@ -50,7 +50,7 @@ The `.cursor/` directory serves as a comprehensive knowledge base and rule syste
 
 ### 📋 **Project Status**
 - Check `.cursor/memory/memory.md` for cross-cutting insights and patterns
-- Check Linear first for active work, status, blockers, and ownership
+- Check Vikunja first (`https://vikunja.wint3rmute.com`) for active work, status, blockers, and ownership
 - Review `.cursor/docs/` for repository-specific technical context when needed
 
 ## Quick Start for New Agents
@@ -58,7 +58,7 @@ The `.cursor/` directory serves as a comprehensive knowledge base and rule syste
 1. **🚨 CRITICAL**: Always keep `.cursor/rules/` directory contents in context for every session
 2. **Read the rules**: Start with `.cursor/rules/README.md` for complete rule overview
 3. **Check memory**: Review `.cursor/memory/memory.md` for cross-cutting insights and patterns
-4. **Check Linear first**: Read the relevant project, issue hierarchy, and recent comments
+4. **Check Vikunja first**: Use `vikunja_*` MCP tools against `https://vikunja.wint3rmute.com` to read the relevant project, task hierarchy, and recent comments
 5. **Review local technical docs**: Read relevant files in `.cursor/docs/` for repository-specific context
 6. **Update memory**: Add cross-cutting insights to `.cursor/memory/memory.md` when discovered
 
@@ -89,7 +89,7 @@ The `.cursor/` directory serves as a comprehensive knowledge base and rule syste
         ├── git-tagging-for-review.md      # Rule for git review milestone tracking
         ├── implementation-tracking.md     # Rule for local technical companion docs
         ├── interactive-commands.md        # Rule for non-interactive command execution
-        ├── linear-first-workflow.mdc      # Rule for using Linear as execution source
+        ├── vikunja-first-workflow.mdc     # Rule for using Vikunja as execution source
         ├── memory-tracking.md             # Rule for maintaining session memory
         ├── minimal-changes-principle.md  # Rule for minimal scope changes
         ├── no-unescaped-exclamation.md   # Rule for safe text output
@@ -109,4 +109,4 @@ The `.cursor/` directory serves as a comprehensive knowledge base and rule syste
 
 **⚠️ IMPORTANT**: This project has specific rules and patterns that have been developed through extensive analysis. Always follow the `.cursor/` directory guidelines to maintain consistency and avoid repeating previous mistakes.
 
-**📚 For detailed information**: See `.cursor/rules/README.md` for complete rule explanations, Linear for execution tracking, and `.cursor/docs/` for repository-specific technical context and setup guides.
+**For detailed information**: See `.cursor/rules/README.md` for complete rule explanations, Vikunja (`https://vikunja.wint3rmute.com`) for execution tracking, and `.cursor/docs/` for repository-specific technical context and setup guides.

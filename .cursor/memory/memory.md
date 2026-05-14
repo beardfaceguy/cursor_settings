@@ -98,8 +98,8 @@
 ## Key Lessons Learned
 
 ### Implementation Methodology
-- **Linear-First Analysis**: MUST check the relevant Linear project, issue hierarchy, and recent comments first before analyzing local docs or UI patterns
-- **Linear Auth Assumptions**: Linear MCP access and browser-session access can behave differently; cached MCP auth may work without a prompt while browser automation for settings changes may still require a manual login in the browser tab
+- **Vikunja-First Analysis**: MUST check the relevant Vikunja project (`https://vikunja.wint3rmute.com`), task hierarchy, and recent comments first via the `vikunja_*` MCP tools before analyzing local docs or UI patterns
+- **Vikunja Auth Assumptions**: Vikunja MCP access uses an API token configured for the MCP server. If `vikunja_auth status` reports authenticated but project/task calls return token errors, refresh credentials (`vikunja_auth refresh`) or reconnect (`vikunja_auth connect`) before retrying
 - **Complete Field Analysis**: MUST analyze ALL existing fields before implementing new ones to understand patterns
 - **Backend-First Verification**: Always check if functionality already exists in backend services
 - **Complete Data Flow Tracing**: Database → Backend Service → GraphQL → Frontend mutation → UI display
